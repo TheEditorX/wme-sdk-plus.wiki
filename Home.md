@@ -8,7 +8,11 @@ This library extends the WME SDK with a system of "modules," each adding a speci
 
 ## Installation & Initialization
 
-To use WME SDK Plus, you first need to obtain the native WME SDK instance.  Then, you initialize WME SDK Plus using the `initWmeSdkPlus` function.
+To use WME SDK Plus, you first need to import the library from https://davidsl4.github.io/WMEScripts/lib/wme-sdk-plus.js.
+
+You can do that by adding `// @require https://davidsl4.github.io/WMEScripts/lib/wme-sdk-plus.js` at the beginning of your userscript.
+
+Then, obtain the native WME SDK instance and initialize WME SDK Plus using the `initWmeSdkPlus` function.
 
 ```javascript
 async function initialize() {

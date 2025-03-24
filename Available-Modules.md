@@ -21,6 +21,12 @@ sdk.Editing.doActions(() => {
 }, "Create segment and venue");
 ```
 
+# DataModel.BigJunctions
+Provides methods for managing junction boxes.
+- `sdk.DataModel.BigJunctions.addBigJunction(properties)`: Adds a new junction box. Returns the ID of the newly created Junction Box.
+  - Available `properties`:
+    - `geometry` - Required. A GeoJSON Polygon representing the Junction Box. Nodes within that geometry will be added to the Junction Box.
+
 # DataModel.MapComments
 Provides methods for working with map comments.
 - `sdk.DataModel.MapComments.addMapComment(properties)`: Adds a new map comment with the specified `properties`. Refer to the [official documentation for properties](https://web-assets.waze.com/wme_sdk_docs/production/latest/interfaces/index.SDK.MapComment.html) (only `geometry`, `subject`, `body`, and `lockRank` properties are allowed).
@@ -53,9 +59,3 @@ if (schoolZone) {
   sdk.DataModel.PermanentHazards.updateSchoolZone({ schoolZoneId: 12345, name: 'My School Zone' });
 }
 ```
-
-# DataModel.BigJunctions
-Provides methods for managing junction boxes.
-- `sdk.DataModel.BigJunctions.addBigJunction(properties)`: Adds a new junction box.
-  - Available `properties`:
-    - `geometry` - Required. A GeoJSON Polygon representing the Junction Box. Nodes within that geometry will be added to the Junction Box.

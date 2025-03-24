@@ -53,3 +53,9 @@ if (schoolZone) {
   sdk.DataModel.PermanentHazards.updateSchoolZone({ schoolZoneId: 12345, name: 'My School Zone' });
 }
 ```
+
+# DataModel.BigJunctions
+Provides methods for managing junction boxes.
+- `sdk.DataModel.BigJunctions.addBigJunction(properties)`: Adds a new junction box.
+  - Available `properties`:
+    - `geometry` - Required. A GeoJSON Polygon representing the Junction Box. Nodes within that geometry will be added to the Junction Box.

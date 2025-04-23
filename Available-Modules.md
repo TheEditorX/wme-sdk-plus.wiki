@@ -62,32 +62,4 @@ sdk.Editing.doActions(() => {
 
 # Middleware
 
-The middleware system allows scripts to hook into specific WME processes or actions identified by `actionPoint` strings. Registered handlers can inspect, modify, or even prevent the default action from occurring.
-
-* **`sdk.Events.registerMiddleware(actionPoint, handler)`**: Registers a middleware handler function for a specific action point.
-    * `actionPoint`: A `string` identifying the action to intercept (e.g., `'closures.save'`, `'segment.update'`). Action points use dot notation. *(See [List of Action Points](Action-Points) for available points and their data structures)*.
-    * `handler`: A function (`(context, next) => Promise<void> | void`) that will be executed when the `actionPoint` is triggered. It receives two arguments:
-        * `context`: An object containing information about the action:
-            * `context.actionPoint`: The `string` name of the action point being processed.
-            * `context.originalData`: An **immutable** deep snapshot of the data associated with the action *before* any middleware ran. Useful for comparison.
-            * `context.data`: A **mutable** deep copy of the data. Middleware handlers should modify this object directly to influence the outcome of the action. Changes persist for subsequent handlers and the final processing step.
-        * `next`: A function to call to pass control to the next middleware handler in the chain, or to the final WME/SDK+ processing logic if it's the last handler.
-            * Call `next()` for synchronous continuation or `await next()` to wait for the rest of the chain to complete asynchronously.
-            * The `next()` function returns a `Promise` that resolves or rejects based on the outcome of the downstream chain or final action.
-    * **Returns**: An `UnregisterFunction` (a zero-argument function). Calling this function will remove this specific middleware handler instance.
-
-* **Action Prevention**: A middleware handler can prevent the default action and stop subsequent handlers by throwing an error. It's recommended to throw `WmeSDK.Errors.MiddlewarePreventedError` for intentional prevention (e.g., due to validation failure).
-
-* **Handler Execution**: Handlers for a given `actionPoint` are executed in the order they were registered.
-
-**Example:** Adding a signature to all sent comments in any update request
-
-```javascript
-const unregister = wmeSdk.Events.registerMiddleware(
-  'updateRequests.addComment',
-  (context, next) => {
-    const username = wmeSdk.state.getUserInfo()?.userName ?? 'Waze Map Editor';
-    context.data.message += '\n\nKind regards,\n
-  },
-);
-```
+The middleware system allows scripts to hook into specific WME processes or actions identified by `actionPoint` strings. Registered handlers can inspect, modify, or even prevent the default action from occurring. See the [Middleware System](Middleware-System) documentation for additional information.

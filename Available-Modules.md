@@ -42,11 +42,13 @@ if (schoolZone) {
 # Editing.Transactions
 Provides methods for managing transactional changes in the WME, allowing you to group multiple editing actions into a single, atomic operation.
 
-Defined methods:
+Important methods:
+- `sdk.Editing.doActions(cb: () => void, description?: string)`: A convenience method that handles the transaction lifecycle for you. It starts a transaction, executes the provided callback function `cb`, and then either commits the transaction (if `cb` completes successfully) or cancels it (if `cb` throws an error).
+
+More methods:
 - `sdk.Editing.beginTransaction()`: Starts a new transaction. All subsequent editing actions will be added to this transaction.
 - `sdk.Editing.commitTransaction(description?: string)`: Commits the current transaction, applying all changes to the map. The optional `description` will be displayed in the WME's change log.
 - `sdk.Editing.cancelTransaction()`: Cancels the current transaction, discarding all changes made since `beginTransaction()` was called.
-- `sdk.Editing.doActions(cb: () => void, description?: string)`: A convenience method that handles the transaction lifecycle for you. It starts a transaction, executes the provided callback function `cb`, and then either commits the transaction (if `cb` completes successfully) or cancels it (if `cb` throws an error).
 
 Example:
 ```js

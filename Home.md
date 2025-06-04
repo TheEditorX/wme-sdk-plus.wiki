@@ -12,7 +12,7 @@ To use WME SDK Plus, you first need to import the library. We recommend using js
 We highly advise you to bind the major version as it would allow us to release fixes and new versions regularly without accidentally breaking your script due to an incompatible update.
 
 If you're listing your script on Greasyfork, use this URL to import the library:
-- `https://cdn.jsdelivr.net/gh/TheEditorX/wme-sdk-plus@{commit-hash}/wme-sdk-plus.js`. Copy the commit hash of the desired version from [here](https://github.com/TheEditorX/wme-sdk-plus/commits/release/). As Greasyfork requires specific commit hashes to be used, meaning you cannot simply reference a version or a tag, you'll need to keep track and update the URL manually every time a new version is released.
+- `https://cdn.jsdelivr.net/gh/TheEditorX/wme-sdk-plus@{commit-hash}/wme-sdk-plus.js`. Copy the commit hash of the desired version from [here](https://github.com/TheEditorX/wme-sdk-plus/commits/release/). As Greasyfork requires specific commit hashes to be used, you'll be required to manually update the URL when a new version of SDK+ is released, otherwise you won't get any updates at all. This is because per Greasyfork's policy, externals cannot be modified after they're made public.
 
 If you don't use Greasyfork, you can use any of the following URLs to import the library:
 - `https://cdn.jsdelivr.net/gh/TheEditorX/wme-sdk-plus@latest/wme-sdk-plus.js` - The most recent version. No version bindings.

@@ -1,4 +1,4 @@
-WME SDK Plus is organized into modular patches, each providing a set of related features.
+WME SDK Plus is organized into modules, each providing a set of related features.
 
 # DataModel.BigJunctions
 Provides methods for managing junction boxes.
@@ -61,6 +61,19 @@ sdk.Editing.doActions(() => {
   sdk.DataModel.Venues.updateAddress(/* ... */);
 }, "Create segment and venue");
 ```
+
+# Events
+
+Enhances the SDK's events module with additional events you can subscribe to.
+
+### Event: "wme-feature-editor-rendered"
+
+Triggered after the feature editor (left panel) has been rendered. Usually after selection changes.
+It is similar to the "[wme-feature-editor-open](https://www.waze.com/editor/sdk/interfaces/index.SDK.SdkEvents.html#wme-feature-editor-opened)" event natively exists in the SDK, with the only difference being that it occurs on every single render and not just when it is first opened for that specific selection type.
+
+This event allows editing the UI with a guarantee that it won't be overridden due to the feature editor unmount.
+
+The payload for this event is the same as in the "[wme-feature-editor-open](https://www.waze.com/editor/sdk/interfaces/index.SDK.SdkEvents.html#wme-feature-editor-opened)" event.
 
 # Middleware
 

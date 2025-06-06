@@ -64,6 +64,8 @@ sdk.Editing.doActions(() => {
 
 # Events
 
+> Available since v1.2.0
+
 Enhances the SDK's events module with additional events you can subscribe to.
 
 ### Event: "wme-feature-editor-rendered"

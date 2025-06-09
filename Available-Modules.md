@@ -8,11 +8,22 @@ Provides methods for managing junction boxes.
 
 # DataModel.MapComments
 Provides methods for working with map comments.
+
+> [!NOTE]
+> This module might cause XHR to be rebinded and show all network requests as they're coming from your script.
+> To understand the actual source of the network request, hover the mouse over the initiator to reveal the complete call stack for this request.
+
 - `sdk.DataModel.MapComments.addMapComment(properties)`: Adds a new map comment with the specified `properties`. Refer to the [official documentation for properties](https://web-assets.waze.com/wme_sdk_docs/production/latest/interfaces/index.SDK.MapComment.html) (only `geometry`, `subject`, `body`, and `lockRank` properties are allowed).
 - `sdk.DataModel.MapComments.updateMapComment(properties)`: Updates an existing map comment identified by `mapCommentId` with the new properties. The `mapCommentId` must be set in the `properties` argument, along with the new properties to apply.
 
 # DataModel.PermanentHazards
+
 Provides methods for managing permanent hazards, specifically school zones.
+
+> [!NOTE]
+> This module might cause XHR to be rebinded and show all network requests as they're coming from your script.
+> To understand the actual source of the network request, hover the mouse over the initiator to reveal the complete call stack for this request.
+
 - `sdk.DataModel.PermanentHazards.addSchoolZone(properties)`: Adds a new school zone with the specified properties.
   - Available `properties`:
     - `geometry` - Required. A GeoJSON Polygon representing the school zone.

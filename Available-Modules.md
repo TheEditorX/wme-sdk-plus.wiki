@@ -81,6 +81,9 @@ Enhances the SDK's events module with additional events you can subscribe to.
 
 ### Event: "wme-feature-editor-rendered"
 
+> [!IMPORTANT]
+> **Deprecated**. Please use the native `wme-feature-editor-open` event instead.
+
 Triggered after the feature editor (left panel) has been rendered. Usually after selection changes.
 It is similar to the "[wme-feature-editor-open](https://www.waze.com/editor/sdk/interfaces/index.SDK.SdkEvents.html#wme-feature-editor-opened)" event natively exists in the SDK, with the only difference being that it occurs on every single render and not just when it is first opened for that specific selection type.
 

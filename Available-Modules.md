@@ -91,6 +91,20 @@ This event allows editing the UI with a guarantee that it won't be overridden du
 
 The payload for this event is the same as in the "[wme-feature-editor-open](https://www.waze.com/editor/sdk/interfaces/index.SDK.SdkEvents.html#wme-feature-editor-opened)" event.
 
+### Event: "wme-sidebar-tab-opened"
+
+> Available since v1.3.0
+
+Triggered after a sidebar tab is rendered. It is useful to use with the optimized sidebar, as it'll notify your scripts when the sidebar tab becomes active and you can interact with it.
+
+The payload for this event of this object type:
+```ts
+type SidebarTabOpenedPayload = {
+  tabType: 'select' | 'solve' | 'events' | 'drives' | 'areas' | 'scripts' | 'settings';
+  tabElement: HTMLElement;
+}
+```
+
 # Middleware
 
 The middleware system allows scripts to hook into specific WME processes or actions identified by `actionPoint` strings. Registered handlers can inspect, modify, or even prevent the default action from occurring. See the [Middleware System](Middleware-System) documentation for additional information.

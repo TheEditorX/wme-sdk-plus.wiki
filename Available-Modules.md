@@ -10,6 +10,9 @@ Provides methods for managing junction boxes.
 - `sdk.DataModel.BigJunctions.addBigJunction(properties)`: Adds a new junction box. Returns the ID of the newly created Junction Box.
   - Available `properties`:
     - `geometry` - Required. A GeoJSON Polygon representing the Junction Box. Nodes within that geometry will be added to the Junction Box.
+- `sdk.DataModel.BigJunctions.deleteBigJunction(properties)`<sup>[WME SDK+ 1.4]</sup>: Deletes a big junction.
+  - Available `properties`:
+    - `bigJunctionId` - Required. The ID of the big junction to be updated.
 - `sdk.DataModel.BigJunctions.updateBigJunction(properties)`<sup>[WME SDK+ 1.4]</sup>: Update an existing big junction.
   - Available `properties`:
     - `bigJunctionId` - Required. The ID of the big junction to be updated.

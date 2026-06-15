@@ -2,9 +2,23 @@ WME SDK Plus is organized into modules, each providing a set of related features
 
 # DataModel.BigJunctions
 Provides methods for managing junction boxes.
+
+> [!NOTE]
+> This module might cause XHR to be rebinded and show all network requests as they're coming from your script.
+> To understand the actual source of the network request, hover the mouse over the initiator to reveal the complete call stack for this request.
+
 - `sdk.DataModel.BigJunctions.addBigJunction(properties)`: Adds a new junction box. Returns the ID of the newly created Junction Box.
   - Available `properties`:
     - `geometry` - Required. A GeoJSON Polygon representing the Junction Box. Nodes within that geometry will be added to the Junction Box.
+- `sdk.DataModel.BigJunctions.updateBigJunction(properties)`<sup>[WME SDK+ 1.4]</sup>: Update an existing big junction.
+  - Available `properties`:
+    - `bigJunctionId` - Required. The ID of the big junction to be updated.
+    - `name` - New name for the big junction.
+- `sdk.DataModel.BigJunctions.updateAddress(properties)`<sup>[WME SDK+ 1.4]</sup>: Update an existing big junction address.
+  - Available `properties`:
+    - `bigJunctionId` - Required. The ID of the big junction to update the address for.
+    - `cityId` - An id of the city for the big junction.
+
 
 # DataModel.MapComments
 Provides methods for working with map comments.

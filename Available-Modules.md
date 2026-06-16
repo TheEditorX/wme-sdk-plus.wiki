@@ -75,6 +75,19 @@ if (schoolZone) {
 }
 ```
 
+# Editing.CustomActions <sup>[SDK+ 1.4]</sup>
+Provides methods for dispatching "Virtual Actions" that integrate natively into WME's undo/redo stack. This allows scripts to manage script-specific state changes (such as custom UI flags or virtual geometry manipulations) seamlessly alongside official WME map edits.
+
+These custom actions are natively recognized by WME's linked-chain dependency tracker to prevent out-of-order undos, but they are flagged to bypass the save compiler, ensuring backend payloads never crash.
+
+- `sdk.Editing.doCustomAction(properties)`<sup>[SDK+ 1.4]</sup>: Dispatches a custom action into the WME action manager stack
+  - Available `properties`:
+    - `description` (`string`): Required. Text describing the action, which will render directly in the WME change log panel.
+    - `affectedObjects`: Required. An array of objects with an `objectType` which can be set to any [WME entity type](https://www.waze.com/editor/sdk/variables/index.SDK.ObjectType.html) and `objectId`, which is a `string` or `number`. Defines the map elements this action depends on to maintain WME's linked-chain integrity
+    - `do` (`Function`): Required. A function containing the logic to execute the custom state change.
+    - `undo` (`Function`): A function containing the logic to revert the custom state change. If not provided, the custom action will not support undo, and performing that action will immediately save the changes in the WME.
+    - `redo` (`Function`): A function containing the logic to fast-track re-application. If omitted, the SDK defaults to invoking the `do` function.
+
 # Editing.Transactions
 Provides methods for managing transactional changes in the WME, allowing you to group multiple editing actions into a single, atomic operation.
 

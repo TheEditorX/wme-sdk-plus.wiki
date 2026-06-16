@@ -120,6 +120,9 @@ The payload for this event is the same as in the "[wme-feature-editor-open](http
 
 > Available since v1.3.0
 
+> [!IMPORTANT]
+> **Deprecated**<sup>v1.4.0</sup>. Properties for this event deriving from SDK+ (`tabType` and `tabElement`) are deprecated in favor of Waze's official implementation, and these will be removed in a future version.
+
 Triggered after a sidebar tab is rendered. It is useful to use with the optimized sidebar, as it'll notify your scripts when the sidebar tab becomes active and you can interact with it.
 
 The payload for this event of this object type:
